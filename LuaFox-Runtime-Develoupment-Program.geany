@@ -1,0 +1,56 @@
+[editor]
+line_wrapping=false
+line_break_column=72
+auto_continue_multiline=true
+
+[file_prefs]
+final_new_line=true
+ensure_convert_new_lines=false
+strip_trailing_spaces=false
+replace_tabs=false
+
+[indentation]
+indent_width=4
+indent_type=1
+indent_hard_tab_width=8
+detect_indent=false
+detect_indent_width=false
+indent_mode=2
+
+[project]
+name=LuaFox-Runtime-Develoupment-Program
+base_path=/home/LuaFox/Documents/LuaFox-Runtime-Develoupment-Program
+description=
+file_patterns=
+
+[long line marker]
+long_line_behaviour=1
+long_line_column=72
+
+[files]
+current_page=0
+FILE_NAME_0=1163;Lua;0;EUTF-8;1;1;0;%2Fhome%2FLuaFox%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fsrc%2F_MAIN_.lua;0;4
+FILE_NAME_1=0;Lua;0;EUTF-8;1;1;0;%2Fhome%2FLuaFox%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fsrc%2FData%2Fbin%2FExternal.lua;0;4
+FILE_NAME_2=245;Lua;0;EUTF-8;1;1;0;%2Fhome%2FLuaFox%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fsrc%2FData%2Fbin%2Ftbfs.lua;0;4
+FILE_NAME_3=0;Lua;0;EUTF-8;1;1;0;%2Fhome%2FLuaFox%2FDocuments%2FLuaFox-Runtime%2Fsrc%2Fclasses%2F004-tbfs.lua;0;4
+FILE_NAME_4=0;None;0;EUTF-8;1;1;0;%2Fhome%2FLuaFox%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Flog.txt;0;4
+
+[VTE]
+last_dir=/home/LuaFox/Documents/LuaFox-Runtime-Develoupment-Program
+
+[build-menu]
+NF_00_LB=make lfar
+NF_00_CM=make lfar
+NF_00_WD=$p
+NF_01_LB=make install
+NF_01_CM=make install
+NF_01_WD=%p
+NF_02_LB=make all
+NF_02_CM=make ALL
+NF_02_WD=%p
+NF_03_LB=
+NF_03_CM=
+NF_03_WD=
+EX_00_LB=_Execute
+EX_00_CM=lrt launch lfdev
+EX_00_WD=
