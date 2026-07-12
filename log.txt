@@ -1,9 +1,5 @@
-1	lfar	
-2	lfdev.lfar	
-3	tbfs	
-4	-c	
-5	src	
-6	out.lfar	
+1	launch	
+2	lfdev	
 /home/LuaFox/Documents/LuaFox-Runtime-Develoupment-Program/.lfar-84018/	
 --[LuaFox Runtime Initialization]--	
 creating classtype: api	
@@ -27,15 +23,6 @@ creating api: lfrt:runtime version 0
 added class: lfrt:runtime of type [api]	
 --[Appliation Start]--	
 lfdev Terminal initialization	
-filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
-true	
 loading module: 001-json.lua	
-filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
 creating api: TheLuaFox86:json version 0	
 added class: TheLuaFox86:json of type [api]	
-filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
-filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
-filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
-filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
-filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
-filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	

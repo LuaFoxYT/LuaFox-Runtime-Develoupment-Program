@@ -39,7 +39,7 @@ end
 table.insert(csr, fs.paths.User .. ".lfdev/bin/")
 table.insert(csr, "./")
 table.insert(libp, fs.paths.User .. ".lfdev/lib/")
-local lfdevP = fs.paths,User .. ".lfdev/"
+local lfdevP = fs.paths.User .. ".lfdev/"
 for _, v in ipairs(libp) do
 	for i=0, 999 do
 		for _, fn in ipairs(fs.list(v)) do
@@ -79,7 +79,6 @@ term.read(function(txt)
 		table.insert(argsb, v)
 	end
 	if args[1] == 'exit' then
-		log(cmdexec('tbfs', '-c', lfarP .. '/Data', os.getenv('HOME') .. '/lfdev-save.tbfs'))
 		return true
 	elseif args[1] == 'cd' then
 		pwd = fs.pwd(args[2])
