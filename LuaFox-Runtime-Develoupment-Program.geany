@@ -28,9 +28,8 @@ long_line_behaviour=1
 long_line_column=72
 
 [files]
-current_page=1
-FILE_NAME_0=1163;Lua;0;EUTF-8;1;1;0;%2Fhome%2FLuaFox%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fsrc%2F_MAIN_.lua;0;4
-FILE_NAME_1=0;Make;0;EUTF-8;1;1;0;%2Fhome%2FLuaFox%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fmakefile;0;4
+current_page=0
+FILE_NAME_0=350;Lua;0;EUTF-8;1;1;0;%2Fhome%2FLuaFox%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fsrc%2F_MAIN_.lua;0;4
 
 [VTE]
 last_dir=/mnt/sdcard/Documents/LuaFox-Runtime-Develoupment-Program

@@ -14,7 +14,7 @@ local function cmdexec(name, ...)
 		end
 	end
 	if not ok then
-		if _PLATFORM[1] == 'linux' then
+		if _PLATFORM[1] == 'linux' or _PLATFORM[1] == 'luafoxOS' then
 			local str = ''
 			for i, v in ipairs({name, ...}) do
 				str = str .. string.format("%q ", tostring(v))
