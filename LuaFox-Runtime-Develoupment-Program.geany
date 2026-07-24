@@ -19,7 +19,7 @@ indent_mode=2
 
 [project]
 name=LuaFox-Runtime-Develoupment-Program
-base_path=/home/LuaFox/Documents/LuaFox-Runtime-Develoupment-Program
+base_path=/sdcard/Documents/LuaFox-Runtime-Develoupment-Program
 description=
 file_patterns=
 
@@ -28,8 +28,17 @@ long_line_behaviour=1
 long_line_column=72
 
 [files]
-current_page=0
-FILE_NAME_0=350;Lua;0;EUTF-8;1;1;0;%2Fhome%2FLuaFox%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fsrc%2F_MAIN_.lua;0;4
+current_page=9
+FILE_NAME_0=2919;Lua;0;EUTF-8;1;1;0;%2Fsdcard%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fsrc%2F_MAIN_.lua;0;4
+FILE_NAME_1=308;None;0;EUTF-8;1;1;0;%2Fsdcard%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fsrc%2FData%2Fmotd.txt;0;4
+FILE_NAME_2=0;None;0;EUTF-8;1;1;0;%2Fsdcard%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2FData%2Fmotd.txt;0;4
+FILE_NAME_3=377;Lua;0;EUTF-8;1;1;0;%2Fsdcard%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2FData%2Fbin%2FUpdate.lua;0;4
+FILE_NAME_4=0;Lua;0;EUTF-8;1;1;0;%2Fsdcard%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2FData%2Flib%2F001-json.lua;0;4
+FILE_NAME_5=1;None;0;EUTF-8;1;1;0;%2Fsdcard%2FDocuments%2FBackups%2Fgis_M3D3S3;0;4
+FILE_NAME_6=276;Lua;0;EUTF-8;1;1;0;%2Fsdcard%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2FData%2Fbin%2Ftbfs.lua;0;4
+FILE_NAME_7=377;Lua;0;EUTF-8;1;1;0;%2Fsdcard%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fsrc%2FData%2Fbin%2FUpdate.lua;0;4
+FILE_NAME_8=309;Make;0;EUTF-8;1;1;0;%2Fsdcard%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fmakefile;0;4
+FILE_NAME_9=660;None;0;EUTF-8;1;1;0;%2Fsdcard%2FDocuments%2FLuaFox-Runtime-Develoupment-Program%2Fout.lfar;0;4
 
 [VTE]
 last_dir=/mnt/sdcard/Documents/LuaFox-Runtime-Develoupment-Program

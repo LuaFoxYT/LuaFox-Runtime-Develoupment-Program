@@ -5,12 +5,21 @@ local function cmdexec(name, ...)
 	local tb = {}
 	local ok = false
 	for _, v in ipairs(csr) do
-		ok = fs.exists(v .. (name or 'nomedia') .. '.lua')
-		if ok then
+		local dotlua = fs.exists(v .. (name or 'nomedia') .. '.lua')
+		local dotlfar = fs.exists(v .. (name or 'nomedia') .. '.lfar')
+		if dotlua then
 			local f, r = loadfile(v .. name .. '.lua', 't', _ENV)
 			log(tostring(f), tostring(r))
 			tb = table.pack(pcall(f, ...))
-			break
+			ok = tb[1]
+			if ok then
+				break
+			end
+		elseif dotlfar then
+			ok = cmdexec("lfrt", "lfar", v .. name .. ".lfar", table.unpack({...}))
+			if ok then
+				break
+			end
 		end
 	end
 	if not ok then
@@ -19,14 +28,13 @@ local function cmdexec(name, ...)
 			for i, v in ipairs({name, ...}) do
 				str = str .. string.format("%q ", tostring(v))
 			end
-			os.execute(str)
+			tb = {os.execute(string.format("bash -c %q", str))}
 		end
 	end
 	return table.unpack(tb, 1, #tb)
 end
-log('lfdev Terminal initialization')
-
-local term = class:getAPI('lfrt:term', 0)
+local tbfs = class:getAPI("tbfs", 1)
+local term = class:getAPI('lfrt:term', 2)
 term.clear()
 term.write('loading...\n')
 local fs = class:getAPI('lfrt:filesystem', 0)
@@ -38,6 +46,7 @@ if not fs.exists(fs.paths.User .. '.lfdev') then
 end
 table.insert(csr, fs.paths.User .. ".lfdev/bin/")
 table.insert(csr, "./")
+table.insert(csr, fs.paths.lfrtBin)
 table.insert(libp, fs.paths.User .. ".lfdev/lib/")
 local lfdevP = fs.paths.User .. ".lfdev/"
 for _, v in ipairs(libp) do
@@ -62,29 +71,48 @@ for _, v in ipairs(libp) do
 	end
 end
 pwd = fs.pwd()
-term.write('LFDev Terminal (LuaFox Runtime) Alpha1\n\n')
+
+
 if args[1] then
-	cmdexec(args[1], table.unpack(args, 2, #args))
-else
-term.write("CurrentDir: [" .. pwd .. "]\n")
-term.read(function(txt)
-	local args = txt:split(' ')
-	for i=1, #args do
-	   	args[i] = args[i]:gsub('\\s', ' ')
-		args[i] = args[i]:gsub('\\n', '\n')
-	end
-	local argsb = {}
-	for k, v in pairs(args) do
-		--print(k, v)
-		table.insert(argsb, v)
-	end
-	if args[1] == 'exit' then
-		return true
-	elseif args[1] == 'cd' then
-		pwd = fs.pwd(args[2])
+	if fs.readAll(fs.paths.User .. ".lfdev/motd.txt"):match("Warning:") and args[1] ~= "Update" then
+		term.write(term.colors.yellow .. fs.readAll(fs.paths.User .. ".lfdev/motd.txt") .. term.colors.white)
+		term.write("could not run command " .. args[1])
+		error("lfdev in recovery")
 	else
-		log(cmdexec(table.unpack(argsb, 1, #argsb)))
+		cmdexec(args[1], table.unpack(args, 2, #args))
 	end
+else
+	term.clear()
+	if fs.readAll(fs.paths.User .. ".lfdev/motd.txt"):match("Warning:")	then
+		term.write(term.colors.yellow)
+	end
+	term.write("" .. fs.readAll(fs.paths.User .. ".lfdev/motd.txt") .. term.colors.white)
+
+	term.write('LFDev Terminal (LuaFox Runtime) Alpha1\n\n')
 	term.write("CurrentDir: [" .. pwd .. "]\n")
-end, true, '~~> ')
+	if fs.exists(fs.paths.User .. ".lfdev/lfsh_history") then
+		term.history.load(fs.paths.User .. ".lfdev/lfsh_history")
+	end
+	term.read(function(txt)
+		term.history.add(txt)
+		local args = txt:split(' ')
+		for i=1, #args do
+			args[i] = args[i]:gsub('\\s', ' ')
+			args[i] = args[i]:gsub('\\n', '\n')
+		end
+		local argsb = {}
+		for k, v in pairs(args) do
+			--print(k, v)
+			table.insert(argsb, v)
+		end
+		if args[1] == 'exit' then
+			term.history.save(fs.paths.User .. ".lfdev/lfsh_history")
+			return true
+		elseif args[1] == 'cd' then
+			pwd = fs.pwd(args[2])
+		else
+			log(cmdexec(table.unpack(argsb, 1, #argsb)))
+		end
+		term.write("CurrentDir: [" .. pwd .. "]\n")
+	end, true, '~~> ')
 end
