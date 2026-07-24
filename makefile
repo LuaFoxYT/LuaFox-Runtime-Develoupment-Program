@@ -14,6 +14,7 @@ release:
 
 lfpk:
 	cp ref.lfar PKG/lfrtBin/lfdev.lfar
+	lfrt lua Data/bin/tbfs.lua -c PKG PKG/_FILES_.tbfs
 	lfrt lua Data/bin/tbfs.lua -c PKG lfpk/lfrt/latest.lfpk
 
 ALL:
