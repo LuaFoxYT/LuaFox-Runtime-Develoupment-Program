@@ -13,11 +13,13 @@ release:
 	cp -r Data/* PKG/User/.lfdev
 
 lfpk:
+	cp ref.lfar PKG/lfrtBin/lfdev.lfar
 	lfrt lua Data/bin/tbfs.lua -c PKG lfpk/lfrt/latest.lfpk
 
 ALL:
 	$(MAKE) lfar
 	$(MAKE) release
+	$(MAKE) lfpk -B
 	$(MAKE) install
 
 

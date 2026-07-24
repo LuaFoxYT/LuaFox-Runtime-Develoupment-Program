@@ -1,8 +1,6 @@
-1	lua	
-2	Data/bin/tbfs.lua	
-3	-c	
-4	PKG	
-5	lfpk/lfrt/latest.lfpk	
+1	launch	
+2	lfdev	
+/mnt/sdcard/Documents/LuaFox-Runtime-Develoupment-Program/.lfar-84018/	
 --[LuaFox Runtime Initialization]--	
 creating classtype: api	
 creating api: lfrt:term version 0	
@@ -35,3 +33,8 @@ creating api: lfrt:runtime version 1
 added class: lfrt:runtime of type [api]	
 --[Appliation Start]--	
 filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
+filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
+filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
+filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
+filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
+loading module: 001-json.lua	
