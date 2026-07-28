@@ -23,17 +23,13 @@ creating api: lfrt:json version 0
 added class: lfrt:json of type [api]	
 creating api: lfrt:lfpk version 0	
 added class: lfrt:lfpk of type [api]	
-checking for luagoobject	
-found!	
-creating classtype: window	
-creating classtype: label	
-creating classtype: button	
-creating classtype: entry	
+not loading: unsupported platformn only works on luafoxOS	
 creating api: lfrt:runtime version 0	
 added class: lfrt:runtime of type [api]	
 creating api: lfrt:runtime version 1	
 added class: lfrt:runtime of type [api]	
 --[Appliation Start]--	
+filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
 filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
 filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	
 filesystem.open is deprecated avoid using. now use filesystem.[readPart, writePart, readAll, writeAll]	

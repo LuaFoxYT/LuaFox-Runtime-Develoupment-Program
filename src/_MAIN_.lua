@@ -1,14 +1,16 @@
 local args = {...}
 local csr = {}
 local libp = {}
-local function cmdexec(name, ...)
+local tbfs = class:getAPI("tbfs", 1)
+local term = class:getAPI('lfrt:term', 2)
+function _G.cmdexec(name, ...)
 	local tb = {}
 	local ok = false
 	for _, v in ipairs(csr) do
-		local dotlua = fs.exists(v .. (name or 'nomedia') .. '.lua')
-		local dotlfar = fs.exists(v .. (name or 'nomedia') .. '.lfar')
+		local dotlua = fs.exists(v .. (name or "lfsh") .. '.lua')
+		local dotlfar = fs.exists(v .. (name or "lfsh") .. '.lfar')
 		if dotlua then
-			local f, r = loadfile(v .. name .. '.lua', 't', _ENV)
+			local f, r = loadfile(v .. (name or "lfsh") .. '.lua', 't', _ENV)
 			log(tostring(f), tostring(r))
 			tb = table.pack(pcall(f, ...))
 			ok = tb[1]
@@ -16,7 +18,11 @@ local function cmdexec(name, ...)
 				break
 			end
 		elseif dotlfar then
-			ok = cmdexec("lfrt", "lfar", v .. name .. ".lfar", table.unpack({...}))
+			log(v .. (name or "lfsh") .. '.lfar', lfarP)
+			tbfs.extract(v .. (name or "lfsh") .. '.lfar', lfarP)
+			local f, r = loadfile(lfarP .. "_MAIN_.lua", 't', _ENV)
+			log(tostring(f), v)
+			ok = pcall(f, ...)
 			if ok then
 				break
 			end
@@ -33,8 +39,7 @@ local function cmdexec(name, ...)
 	end
 	return table.unpack(tb, 1, #tb)
 end
-local tbfs = class:getAPI("tbfs", 1)
-local term = class:getAPI('lfrt:term', 2)
+
 term.clear()
 term.write('loading...\n')
 local fs = class:getAPI('lfrt:filesystem', 0)
@@ -44,6 +49,7 @@ if not fs.exists(fs.paths.User .. '.lfdev') then
 	tbfs.compress(lfarP .. 'Data/', lfarP .. 'data.tbfs')
 	tbfs.extract(lfarP .. 'data.tbfs', fs.paths.User .. '.lfdev')
 end
+_G.lfdevP = fs.paths.User .. ".lfdev/"
 table.insert(csr, fs.paths.User .. ".lfdev/bin/")
 table.insert(csr, "./")
 table.insert(csr, fs.paths.lfrtBin)
@@ -60,8 +66,10 @@ for _, v in ipairs(libp) do
 				end
 		
 				env._G = env
-				local ok, r = pcall(load(fs.readAll(v .. fn) .. '\nreturn class', '=lib', "t", env))
-				if ok then 
+				local f, r = load(fs.readAll(v .. fn) .. '\nreturn class', '=lib', "t", env)
+				if f and not r then 
+					local ok, r = pcall(f)
+					log(ok, r)
 					_G.class = r
 				else
 					log('module failed to load: ' .. r)
@@ -72,7 +80,25 @@ for _, v in ipairs(libp) do
 end
 pwd = fs.pwd()
 
-
+if not fs.exists(fs.paths.User .. ".lfdev/motd.txt") then
+	fs.remove(fs.paths.User .. ".lfdev/")
+	term.write('please restart lfdev\n')
+	error("motd.txt not found: entering recovery mode", 0)
+end
+fs.remove(lfarP)
+fs.create(lfarP)
+local lfsh = class:getAPI("lfdev:lfsh", 0)
+for k, v in pairs(_G) do
+	_ENV[k] = v
+end
+lfsh.lfdev = {}
+lfsh.vars = fs.paths
+lfsh.vars.lfarp = lfarP
+lfsh.vars.lfdevp = lfdevP
+lfsh.callback = function(self, name, ...)
+	return pcall(cmdexec, name, ...)
+end
+lfsh:push()
 if args[1] then
 	if fs.readAll(fs.paths.User .. ".lfdev/motd.txt"):match("Warning:") and args[1] ~= "Update" then
 		term.write(term.colors.yellow .. fs.readAll(fs.paths.User .. ".lfdev/motd.txt") .. term.colors.white)
@@ -94,25 +120,19 @@ else
 		term.history.load(fs.paths.User .. ".lfdev/lfsh_history")
 	end
 	term.read(function(txt)
+		
+		log(lfsh)
 		term.history.add(txt)
-		local args = txt:split(' ')
-		for i=1, #args do
-			args[i] = args[i]:gsub('\\s', ' ')
-			args[i] = args[i]:gsub('\\n', '\n')
-		end
-		local argsb = {}
-		for k, v in pairs(args) do
-			--print(k, v)
-			table.insert(argsb, v)
-		end
+		local args = lfsh:parse(txt)
 		if args[1] == 'exit' then
 			term.history.save(fs.paths.User .. ".lfdev/lfsh_history")
 			return true
 		elseif args[1] == 'cd' then
 			pwd = fs.pwd(args[2])
 		else
-			log(cmdexec(table.unpack(argsb, 1, #argsb)))
+			log(lfsh:exec(table.unpack(args)))
 		end
 		term.write("CurrentDir: [" .. pwd .. "]\n")
+		lfsh:push()
 	end, true, '~~> ')
 end

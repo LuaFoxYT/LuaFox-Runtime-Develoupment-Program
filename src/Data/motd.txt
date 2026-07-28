@@ -1,3 +1,8 @@
-[!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!]
-Warning: lfdev is currently in recovery mode please run the command "Update" to reinstall needed files
-[!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!]
+
+[!!!!!!!!!!!!!!!!!!!!!!!!!!!!]
+           Warning:
+   LFdev Is In Recovery Mode
+    Please Run the "Update" 
+  command to install needed-
+            files. 
+[!!!!!!!!!!!!!!!!!!!!!!!!!!!!]
